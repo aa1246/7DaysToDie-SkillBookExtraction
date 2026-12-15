@@ -12,33 +12,35 @@ namespace MarySkillBookExtraction
         internal readonly struct RecipeSpec
         {
             internal readonly string Track;
+            internal readonly string StockMagazine;
             internal readonly Ingredient[] Ingredients;
-            internal RecipeSpec(string track, params Ingredient[] ingredients) { Track = track; Ingredients = ingredients; }
+            internal RecipeSpec(string track, string stockMagazine, params Ingredient[] ingredients)
+            { Track = track; StockMagazine = stockMagazine; Ingredients = ingredients; }
         }
         internal static readonly RecipeSpec[] Tracks = {
-            new RecipeSpec("HarvestingTools", new Ingredient("resourcePaper", 5), new Ingredient("resourceRockSmall", 12), new Ingredient("resourceWood", 8)),
-            new RecipeSpec("RepairTools", new Ingredient("resourcePaper", 4), new Ingredient("resourceOil", 1), new Ingredient("resourceDuctTape", 1)),
-            new RecipeSpec("SalvageTools", new Ingredient("resourcePaper", 4), new Ingredient("resourceScrapIron", 12), new Ingredient("resourceScrapBrass", 5)),
-            new RecipeSpec("Knuckles", new Ingredient("resourcePaper", 3), new Ingredient("resourceLeather", 3), new Ingredient("resourceCloth", 4)),
-            new RecipeSpec("Blades", new Ingredient("resourcePaper", 4), new Ingredient("resourceForgedIron", 2), new Ingredient("resourceBone", 3)),
-            new RecipeSpec("Clubs", new Ingredient("resourcePaper", 3), new Ingredient("resourceWood", 14), new Ingredient("resourceNail", 3)),
-            new RecipeSpec("Sledgehammers", new Ingredient("resourcePaper", 4), new Ingredient("resourceCobblestones", 10), new Ingredient("resourceMetalPipe", 2)),
-            new RecipeSpec("Spears", new Ingredient("resourcePaper", 3), new Ingredient("resourceWood", 10), new Ingredient("resourceYuccaFibers", 5)),
-            new RecipeSpec("Bows", new Ingredient("resourcePaper", 4), new Ingredient("resourceFeather", 5), new Ingredient("resourceYuccaFibers", 6)),
-            new RecipeSpec("Handguns", new Ingredient("resourcePaper", 5), new Ingredient("resourceScrapBrass", 8), new Ingredient("resourceSpring", 1)),
-            new RecipeSpec("Shotguns", new Ingredient("resourcePaper", 5), new Ingredient("resourceScrapPolymers", 6), new Ingredient("resourceMetalPipe", 1)),
-            new RecipeSpec("Rifles", new Ingredient("resourcePaper", 6), new Ingredient("resourceScopeLens", 1), new Ingredient("resourceCloth", 2)),
-            new RecipeSpec("MachineGuns", new Ingredient("resourcePaper", 6), new Ingredient("resourceMechanicalParts", 2), new Ingredient("resourceForgedIron", 2)),
-            new RecipeSpec("Explosives", new Ingredient("resourcePaper", 6), new Ingredient("resourcePaint", 8), new Ingredient("resourceRockSmall", 6)),
-            new RecipeSpec("Robotics", new Ingredient("resourcePaper", 6), new Ingredient("resourceElectricParts", 2), new Ingredient("resourceMechanicalParts", 1), new Ingredient("resourceScrapPolymers", 4)),
-            new RecipeSpec("Armor", new Ingredient("resourcePaper", 5), new Ingredient("resourceSewingKit", 1), new Ingredient("resourceLeather", 4)),
-            new RecipeSpec("Medical", new Ingredient("resourcePaper", 4), new Ingredient("medicalBandage", 1), new Ingredient("resourceCropAloeLeaf", 2)),
-            new RecipeSpec("Food", new Ingredient("resourcePaper", 3), new Ingredient("foodCornMeal", 2), new Ingredient("resourceAnimalFat", 1)),
-            new RecipeSpec("Seeds", new Ingredient("resourcePaper", 3), new Ingredient("resourceClayLump", 6), new Ingredient("foodCropCorn", 1)),
-            new RecipeSpec("Electrician", new Ingredient("resourcePaper", 5), new Ingredient("resourceElectricParts", 3), new Ingredient("resourceDuctTape", 1)),
-            new RecipeSpec("Traps", new Ingredient("resourcePaper", 5), new Ingredient("resourceElectricParts", 1), new Ingredient("resourceSpring", 2), new Ingredient("resourceNail", 4)),
-            new RecipeSpec("Workstations", new Ingredient("resourcePaper", 6), new Ingredient("resourceForgedIron", 2), new Ingredient("resourceNail", 4), new Ingredient("resourceGlue", 1)),
-            new RecipeSpec("Vehicles", new Ingredient("resourcePaper", 6), new Ingredient("resourceMechanicalParts", 2), new Ingredient("resourceOil", 1), new Ingredient("resourceScrapPolymers", 5)),
+            new RecipeSpec("HarvestingTools", "harvestingToolsSkillMagazine", new Ingredient("resourcePaper", 5), new Ingredient("resourceRockSmall", 12), new Ingredient("resourceWood", 8)),
+            new RecipeSpec("RepairTools", "repairToolsSkillMagazine", new Ingredient("resourcePaper", 4), new Ingredient("resourceOil", 1), new Ingredient("resourceDuctTape", 1)),
+            new RecipeSpec("SalvageTools", "salvageToolsSkillMagazine", new Ingredient("resourcePaper", 4), new Ingredient("resourceScrapIron", 12), new Ingredient("resourceScrapBrass", 5)),
+            new RecipeSpec("Knuckles", "knucklesSkillMagazine", new Ingredient("resourcePaper", 3), new Ingredient("resourceLeather", 3), new Ingredient("resourceCloth", 4)),
+            new RecipeSpec("Blades", "bladesSkillMagazine", new Ingredient("resourcePaper", 4), new Ingredient("resourceForgedIron", 2), new Ingredient("resourceBone", 3)),
+            new RecipeSpec("Clubs", "clubsSkillMagazine", new Ingredient("resourcePaper", 3), new Ingredient("resourceWood", 14), new Ingredient("resourceNail", 3)),
+            new RecipeSpec("Sledgehammers", "sledgehammersSkillMagazine", new Ingredient("resourcePaper", 4), new Ingredient("resourceCobblestones", 10), new Ingredient("resourceMetalPipe", 2)),
+            new RecipeSpec("Spears", "spearsSkillMagazine", new Ingredient("resourcePaper", 3), new Ingredient("resourceWood", 10), new Ingredient("resourceYuccaFibers", 5)),
+            new RecipeSpec("Bows", "bowsSkillMagazine", new Ingredient("resourcePaper", 4), new Ingredient("resourceFeather", 5), new Ingredient("resourceYuccaFibers", 6)),
+            new RecipeSpec("Handguns", "handgunsSkillMagazine", new Ingredient("resourcePaper", 5), new Ingredient("resourceScrapBrass", 8), new Ingredient("resourceSpring", 1)),
+            new RecipeSpec("Shotguns", "shotgunsSkillMagazine", new Ingredient("resourcePaper", 5), new Ingredient("resourceScrapPolymers", 6), new Ingredient("resourceMetalPipe", 1)),
+            new RecipeSpec("Rifles", "riflesSkillMagazine", new Ingredient("resourcePaper", 6), new Ingredient("resourceScopeLens", 1), new Ingredient("resourceCloth", 2)),
+            new RecipeSpec("MachineGuns", "machineGunsSkillMagazine", new Ingredient("resourcePaper", 6), new Ingredient("resourceMechanicalParts", 2), new Ingredient("resourceForgedIron", 2)),
+            new RecipeSpec("Explosives", "explosivesSkillMagazine", new Ingredient("resourcePaper", 6), new Ingredient("resourcePaint", 8), new Ingredient("resourceRockSmall", 6)),
+            new RecipeSpec("Robotics", "roboticsSkillMagazine", new Ingredient("resourcePaper", 6), new Ingredient("resourceElectricParts", 2), new Ingredient("resourceMechanicalParts", 1), new Ingredient("resourceScrapPolymers", 4)),
+            new RecipeSpec("Armor", "armorSkillMagazine", new Ingredient("resourcePaper", 5), new Ingredient("resourceSewingKit", 1), new Ingredient("resourceLeather", 4)),
+            new RecipeSpec("Medical", "medicalSkillMagazine", new Ingredient("resourcePaper", 4), new Ingredient("medicalBandage", 1), new Ingredient("resourceCropAloeLeaf", 2)),
+            new RecipeSpec("Food", "foodSkillMagazine", new Ingredient("resourcePaper", 3), new Ingredient("foodCornMeal", 2), new Ingredient("resourceAnimalFat", 1)),
+            new RecipeSpec("Seeds", "seedSkillMagazine", new Ingredient("resourcePaper", 3), new Ingredient("resourceClayLump", 6), new Ingredient("foodCropCorn", 1)),
+            new RecipeSpec("Electrician", "electricianSkillMagazine", new Ingredient("resourcePaper", 5), new Ingredient("resourceElectricParts", 3), new Ingredient("resourceDuctTape", 1)),
+            new RecipeSpec("Traps", "trapsSkillMagazine", new Ingredient("resourcePaper", 5), new Ingredient("resourceElectricParts", 1), new Ingredient("resourceSpring", 2), new Ingredient("resourceNail", 4)),
+            new RecipeSpec("Workstations", "workstationSkillMagazine", new Ingredient("resourcePaper", 6), new Ingredient("resourceForgedIron", 2), new Ingredient("resourceNail", 4), new Ingredient("resourceGlue", 1)),
+            new RecipeSpec("Vehicles", "vehiclesSkillMagazine", new Ingredient("resourcePaper", 6), new Ingredient("resourceMechanicalParts", 2), new Ingredient("resourceOil", 1), new Ingredient("resourceScrapPolymers", 5)),
         };
     }
 }

@@ -28,6 +28,10 @@ namespace MarySkillBookExtraction
                 // Install the deny guards first. Only register recipes after every required patch succeeds.
                 Patch(harmony, typeof(XUiC_CraftingQueue), nameof(XUiC_CraftingQueue.AddRecipeToCraft), nameof(BlockQueue));
                 Patch(harmony, typeof(XUiC_CraftingQueue), nameof(XUiC_CraftingQueue.AddRecipeToCraftAtIndex), nameof(BlockQueue));
+                Patch(harmony, typeof(Localization), nameof(Localization.Get), nameof(AliasItemTitle));
+                Patch(harmony, typeof(Localization), nameof(Localization.Exists), nameof(AliasItemTitle));
+                Patch(harmony, typeof(ItemClass), nameof(ItemClass.GetLocalizedItemName), nameof(ReadItemTitle), true);
+                Patch(harmony, typeof(XUiM_Recipes), nameof(XUiM_Recipes.GetRecipeCraftOutputCount), nameof(KeepOutputOne));
                 Patch(harmony, typeof(ItemActionEntryCraft), nameof(ItemActionEntryCraft.OnActivated), nameof(Activate));
                 Patch(harmony, typeof(ItemActionEntryCraft), nameof(ItemActionEntryCraft.OnDisabledActivate), nameof(Disabled));
                 Patch(harmony, typeof(ItemActionEntryCraft), nameof(ItemActionEntryCraft.RefreshEnabled), nameof(Refresh), true);
@@ -57,10 +61,15 @@ namespace MarySkillBookExtraction
             foreach (var spec in Catalog.Tracks)
             {
                 var track = spec.Track;
-                var id = "maryExtracted" + track + "Book";
+                var id = Names.OutputKey(track);
                 var item = ItemClass.GetItemClass(id);
                 var progression = "crafting" + track;
                 if (item == null || !Progression.ProgressionClasses.TryGetValue(progression, out var skill) || !skill.IsCrafting) continue;
+                if (!Localization.Exists(spec.StockMagazine))
+                {
+                    UnityEngine.Debug.LogWarning("[" + Module + "] Skipping " + track + ": missing stock magazine title " + spec.StockMagazine);
+                    continue;
+                }
                 // No XML recipes at all. A server without these items cannot opt this world in.
                 OutputTypes.Add(item.Id);
                 var costs = new Plan.Cost[spec.Ingredients.Length];
@@ -96,10 +105,45 @@ namespace MarySkillBookExtraction
             return false;
         }
 
+        // Recipe name, ingredient-search/name lookup and inventory item name all retain the
+        // distinct internal item ID and only resolve the title through the original localization.
+        private static void AliasItemTitle(ref string _key, bool _caseInsensitive)
+        {
+            if (Names.TryResolve(_key, _caseInsensitive, out var stock)) _key = stock;
+        }
+
+        private static void ReadItemTitle(ItemClass __instance, ref string __result)
+        {
+            if (Names.TryResolve(__instance.GetItemName(), false, out var stock))
+                __result = Localization.Get(stock);
+        }
+
+        private static bool KeepOutputOne(Recipe _recipe, ref int __result)
+        {
+            if (_recipe == null || !Levels.ContainsKey(_recipe)) return true;
+            __result = 1;
+            return false;
+        }
+
         private static bool CapCount(XUiC_RecipeCraftCount __instance, ref int __result)
         {
-            if (__instance.recipe == null || !Levels.ContainsKey(__instance.recipe)) return true;
+            var recipe = __instance.recipe;
+            if (recipe == null || !Levels.TryGetValue(recipe, out var tracked)) return true;
+            // A floor of one matches the stock counter's disabled material case, so outside
+            // the station or with no valid batch the player can still inspect per-book costs.
             __result = 1;
+            var xui = __instance.xui;
+            var player = xui?.playerUI?.entityPlayer;
+            var inventory = xui?.PlayerInventory;
+            if (player == null || inventory == null || !AtPlacedWorkbench(xui, recipe)) return false;
+            var value = player.Progression?.GetProgressionValue(tracked.Track);
+            if (value == null || value.Level <= 0) return false;
+            var bag = inventory.GetBackpackItemStacks();
+            var belt = inventory.GetToolbeltItemStacks();
+            var book = new ItemStack(new ItemValue(recipe.itemValueType), 1);
+            var current = Capture(bag, belt, book);
+            __result = Math.Max(1, Plan.MaxCraftable(current, bag.Length, tracked.Costs,
+                book.itemValue.type, book.itemValue.ItemClass.MaxCount, value.Level));
             return false;
         }
 
@@ -109,11 +153,25 @@ namespace MarySkillBookExtraction
         {
             var entry = Entry(__instance);
             if (entry?.Recipe == null || !Levels.TryGetValue(entry.Recipe, out var track)) return;
-            __instance.ActionName = L("lblMaryBookExtract");
+            __instance.ActionName = L("lblContextActionCraft");
             if (!__instance.Enabled) return;
-            var player = entry.xui?.playerUI?.entityPlayer;
+            var xui = entry.xui;
+            var player = xui?.playerUI?.entityPlayer;
             var value = player?.Progression?.GetProgressionValue(track.Track);
-            if (value == null || value.Level < 1 || !entry.IsCurrentWorkstation) __instance.Enabled = false;
+            var count = __instance.craftCountControl;
+            if (value == null || count == null || count.recipe != entry.Recipe || count.Count < 1 ||
+                count.Count > value.Level || !entry.IsCurrentWorkstation || !AtPlacedWorkbench(xui, entry.Recipe))
+            {
+                __instance.Enabled = false;
+                return;
+            }
+            var inv = xui.PlayerInventory;
+            var bag = inv.GetBackpackItemStacks();
+            var belt = inv.GetToolbeltItemStacks();
+            var book = new ItemStack(new ItemValue(entry.Recipe.itemValueType), 1);
+            if (Plan.Prepare(Capture(bag, belt, book), bag.Length, track.Costs, book.itemValue.type,
+                book.itemValue.ItemClass.MaxCount, value.Level, count.Count, out _) != Plan.Result.Ok)
+                __instance.Enabled = false;
         }
 
         private static bool Disabled(ItemActionEntryCraft __instance)
@@ -133,9 +191,18 @@ namespace MarySkillBookExtraction
             if (player == null || committing) return false;
             try
             {
-                var result = Extract(entry, xui, player, track, out var oldLevel);
+                var counter = __instance.craftCountControl;
+                var quantity = counter != null && ReferenceEquals(counter.recipe, entry.Recipe) ? counter.Count : 0;
+                var result = Craft(entry, xui, player, track, quantity, out var oldLevel);
                 GameManager.ShowTooltip(player, result == "maryBookComplete" ?
-                    string.Format(L(result), oldLevel, oldLevel - 1) : L(result));
+                    string.Format(L(result), quantity, oldLevel, oldLevel - quantity) : L(result));
+                // Native quantity/material handlers are re-run after either success or rejection.
+                try
+                {
+                    counter?.RefreshCounts();
+                    counter?.ForceTextRefresh();
+                }
+                catch (Exception e) { UnityEngine.Debug.LogWarning("[" + Module + "] Craft counter refresh failed: " + e); }
             }
             catch (Exception e)
             {
@@ -145,27 +212,26 @@ namespace MarySkillBookExtraction
             return false;
         }
 
-        private static string Extract(XUiC_RecipeEntry entry, XUi xui, EntityPlayerLocal player, RegisteredRecipe track, out int before)
+        private static bool AtPlacedWorkbench(XUi xui, Recipe recipe)
         {
-            before = 0;
-            var game = GameManager.Instance;
-            // No mod network grant or level-change packet; this is the native owner of both
-            // the inventory and Progression serialized together by PlayerDataFile.FromPlayer.
-            if (game?.World?.GetPrimaryPlayer() != player || !ready || !OutputTypes.Contains(entry.Recipe.itemValueType) ||
-                global::SandboxOptions.SandboxOptionManager.GetInt(global::SandboxOptions.SandboxOptions.PointsPerMagazine) != 1)
-                return "maryBookOffline";
-            if (!entry.IsCurrentWorkstation || !xui.GetChildrenByType<XUiC_CraftingWindowGroup>().Exists(g =>
-                g.WindowGroup != null && g.WindowGroup.isShowing && string.Equals(g.Workstation, Area, StringComparison.OrdinalIgnoreCase)
-                && g.CraftingRequirementsValid(entry.Recipe))) return "maryBookWorkbench";
-            var holding = player.inventory.GetHoldingPrimary();
-            if (xui.IsUsingItemActionEntryUse || (holding != null && holding.IsActionRunning(player.inventory.holdingItemData.actionData[0])))
-                return "maryBookBusy";
-            var value = player.Progression.GetProgressionValue(track.Track);
-            if (value == null || value.ProgressionClass?.IsCrafting != true || value.Level < 1) return "maryBookNeedLevel";
-            before = value.Level;
-            var bag = xui.PlayerInventory.GetBackpackItemStacks();
-            var belt = xui.PlayerInventory.GetToolbeltItemStacks();
-            var book = new ItemStack(new ItemValue(entry.Recipe.itemValueType), 1);
+            var world = GameManager.Instance?.World;
+            if (xui == null || world == null || recipe == null || !string.Equals(recipe.craftingArea, Area, StringComparison.Ordinal))
+                return false;
+            foreach (var window in xui.GetChildrenByType<XUiC_WorkstationWindowGroup>())
+            {
+                var tile = window.WorkstationData?.TileEntity;
+                if (window.WindowGroup == null || !window.WindowGroup.isShowing ||
+                    !string.Equals(window.Workstation, Area, StringComparison.Ordinal) || tile == null) continue;
+                var pos = tile.ToWorldPos();
+                if (!ReferenceEquals(world.GetTileEntity(pos), tile)) continue;
+                if (!string.Equals(world.GetBlock(pos).Block?.GetBlockName(), Area, StringComparison.Ordinal)) continue;
+                if (window.CraftingRequirementsValid(recipe)) return true;
+            }
+            return false;
+        }
+
+        private static Plan.Cell[] Capture(ItemStack[] bag, ItemStack[] belt, ItemStack book)
+        {
             var current = new Plan.Cell[bag.Length + belt.Length];
             for (var i = 0; i < current.Length; i++)
             {
@@ -174,10 +240,37 @@ namespace MarySkillBookExtraction
                 var empty = stack == null || stack.IsEmpty();
                 current[i] = empty ? new Plan.Cell(0, 0, 0, false, false, inBag) :
                     new Plan.Cell(stack.itemValue.type, stack.count, stack.itemValue.ItemClass.MaxCount,
-                    !stack.itemValue.HasModSlots || !stack.itemValue.HasMods(), stack.CanStackWith(book), inBag);
+                    !stack.itemValue.HasModSlots || !stack.itemValue.HasMods(),
+                    stack.CanStackWith(book, allowPartialStack: true), inBag);
             }
+            return current;
+        }
 
-            var decision = Plan.Prepare(current, bag.Length, track.Costs, book.itemValue.type, book.itemValue.ItemClass.MaxCount, before, out var proposed);
+        private static string Craft(XUiC_RecipeEntry entry, XUi xui, EntityPlayerLocal player, RegisteredRecipe track, int quantity, out int before)
+        {
+            before = 0;
+            var game = GameManager.Instance;
+            // No mod network grant or level-change packet; this is the native owner of both
+            // the inventory and Progression serialized together by PlayerDataFile.FromPlayer.
+            if (game?.World?.GetPrimaryPlayer() != player || !ready || !OutputTypes.Contains(entry.Recipe.itemValueType) ||
+                global::SandboxOptions.SandboxOptionManager.GetInt(global::SandboxOptions.SandboxOptions.PointsPerMagazine) != 1)
+                return "maryBookOffline";
+            if (!entry.IsCurrentWorkstation || !AtPlacedWorkbench(xui, entry.Recipe)) return "maryBookWorkbench";
+            if (quantity < 1 || quantity > Plan.MaximumSelection) return "maryBookBadQuantity";
+            if (!XUiM_Recipes.GetRecipeIsUnlocked(xui, entry.Recipe)) return "maryBookOffline";
+            var holding = player.inventory.GetHoldingPrimary();
+            if (xui.IsUsingItemActionEntryUse || (holding != null && holding.IsActionRunning(player.inventory.holdingItemData.actionData[0])))
+                return "maryBookBusy";
+            var value = player.Progression.GetProgressionValue(track.Track);
+            if (value == null || value.ProgressionClass?.IsCrafting != true || value.Level < quantity) return "maryBookNeedLevel";
+            before = value.Level;
+            var inv = xui.PlayerInventory;
+            var bag = inv.GetBackpackItemStacks();
+            var belt = inv.GetToolbeltItemStacks();
+            var book = new ItemStack(new ItemValue(entry.Recipe.itemValueType), 1);
+            var current = Capture(bag, belt, book);
+            var decision = Plan.Prepare(current, bag.Length, track.Costs, book.itemValue.type,
+                book.itemValue.ItemClass.MaxCount, before, quantity, out var proposed);
             if (decision == Plan.Result.Materials) return "maryBookNeedMaterials";
             if (decision == Plan.Result.Full) return "maryBookNeedSpace";
             if (decision == Plan.Result.NoLevel) return "maryBookNeedLevel";
@@ -193,7 +286,8 @@ namespace MarySkillBookExtraction
                 var index = i < bag.Length ? i : i - bag.Length;
                 var cell = proposed[i];
                 if (cell.Count == 0) target[index] = ItemStack.Empty;
-                else if (cell.Type == book.itemValue.type && current[i].Type != cell.Type) target[index] = book.Clone();
+                else if (cell.Type == book.itemValue.type && current[i].Type != cell.Type)
+                    target[index] = new ItemStack(book.itemValue.Clone(), cell.Count);
                 else
                 {
                     target[index] = target[index].Clone();
@@ -202,20 +296,22 @@ namespace MarySkillBookExtraction
                 beltChanged |= i >= bag.Length;
             }
 
+            if (value.Level != before || !Plan.SnapshotMatches(bag, inv.GetBackpackItemStacks()) ||
+                !Plan.SnapshotMatches(belt, inv.GetToolbeltItemStacks())) return "maryBookInventoryChanged";
             committing = true;
             try
             {
-                value.Level = before - 1;
-                xui.PlayerInventory.SetBackpackItemStacks(nextBag);
-                if (beltChanged) xui.PlayerInventory.SetToolbeltItemStacks(nextBelt);
+                value.Level = before - quantity;
+                inv.SetBackpackItemStacks(nextBag);
+                if (beltChanged) inv.SetToolbeltItemStacks(nextBelt);
                 player.Progression.bProgressionStatsChanged = true;
                 player.bPlayerStatsChanged = true;
             }
             catch
             {
                 value.Level = before;
-                xui.PlayerInventory.SetBackpackItemStacks(bag);
-                if (beltChanged) xui.PlayerInventory.SetToolbeltItemStacks(belt);
+                inv.SetBackpackItemStacks(bag);
+                if (beltChanged) inv.SetToolbeltItemStacks(belt);
                 throw;
             }
             finally { committing = false; }
@@ -230,8 +326,8 @@ namespace MarySkillBookExtraction
 
     public static class MaryBridge
     {
-        public static Dictionary<string, string> Read() => new Dictionary<string, string> { ["BooksPerExtraction"] = "1" };
+        public static Dictionary<string, string> Read() => new Dictionary<string, string> { ["LevelsPerBook"] = "1" };
         public static bool CanEdit() => false;
-        public static void Apply(Dictionary<string, string> values) => throw new InvalidOperationException("每次固定提取 1 本。");
+        public static void Apply(Dictionary<string, string> values) => throw new InvalidOperationException("每本固定使用 1 级已读进度。");
     }
 }

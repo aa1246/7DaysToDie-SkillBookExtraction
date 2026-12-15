@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xml>
   <Name value="MarySkillBookExtraction"/>
-  <DisplayName value="玛丽系列 · 技能书提取"/>
-  <Description value="把已读的基础制作杂志进度提取为可转交的技能书。"/>
+  <DisplayName value="玛丽系列 · 技能书制作"/>
+  <Description value="在工作台消耗材料和基础制作杂志已读等级，制作可转交的技能书。"/>
   <Author value="aa1246"/>
-  <Version value="0.1.1"/>
+  <Version value="0.1.2"/>
   <Website value="https://github.com/aa1246/7DaysToDie-SkillBookExtraction"/>
 </xml>
