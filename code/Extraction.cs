@@ -9,7 +9,13 @@ namespace MarySkillBookExtraction
         private const string Module = "MarySkillBookExtraction";
         private const string Area = "workbench";
         private static readonly FastTags<TagGroup.Global> RecipeTags = FastTags<TagGroup.Global>.Parse("isworkbench");
-        private static readonly Dictionary<Recipe, string> Levels = new Dictionary<Recipe, string>();
+        private sealed class RegisteredRecipe
+        {
+            internal readonly string Track;
+            internal readonly Plan.Cost[] Costs;
+            internal RegisteredRecipe(string track, Plan.Cost[] costs) { Track = track; Costs = costs; }
+        }
+        private static readonly Dictionary<Recipe, RegisteredRecipe> Levels = new Dictionary<Recipe, RegisteredRecipe>();
         private static readonly HashSet<int> OutputTypes = new HashSet<int>();
         private static bool ready, committing;
 
@@ -48,24 +54,36 @@ namespace MarySkillBookExtraction
             Levels.Clear();
             OutputTypes.Clear();
             if (global::SandboxOptions.SandboxOptionManager.GetInt(global::SandboxOptions.SandboxOptions.PointsPerMagazine) != 1) return;
-            var paper = ItemClass.GetItem("resourcePaper");
-            var glue = ItemClass.GetItem("resourceGlue");
-            if (paper.IsEmpty() || glue.IsEmpty()) return;
-            foreach (var track in Catalog.Tracks)
+            foreach (var spec in Catalog.Tracks)
             {
+                var track = spec.Track;
                 var id = "maryExtracted" + track + "Book";
                 var item = ItemClass.GetItemClass(id);
                 var progression = "crafting" + track;
                 if (item == null || !Progression.ProgressionClasses.TryGetValue(progression, out var skill) || !skill.IsCrafting) continue;
                 // No XML recipes at all. A server without these items cannot opt this world in.
+                OutputTypes.Add(item.Id);
+                var costs = new Plan.Cost[spec.Ingredients.Length];
+                var values = new ItemValue[spec.Ingredients.Length];
+                for (int i = 0; i < spec.Ingredients.Length; i++)
+                {
+                    var ingredient = spec.Ingredients[i];
+                    var value = ItemClass.GetItem(ingredient.Id);
+                    if (value == null || value.IsEmpty() || value.HasQuality) continue;
+                    values[i] = value;
+                    costs[i] = new Plan.Cost(value.type, ingredient.Count);
+                }
+                if (!Plan.ValidCosts(costs, item.Id))
+                {
+                    UnityEngine.Debug.LogWarning("[" + Module + "] Skipping " + track + ": unavailable/invalid extraction ingredient in loaded world.");
+                    continue;
+                }
                 var recipe = new Recipe { itemValueType = item.Id, count = 1, craftingArea = Area, craftingTier = -1,
                     craftingTime = 0f, craftExpGain = 0, unlockExpGain = 0, craftingToolType = 0,
                     UseIngredientModifier = false, IsTrackable = false, tags = RecipeTags };
-                recipe.AddIngredient(paper, Plan.Paper);
-                recipe.AddIngredient(glue, Plan.Glue);
+                for (int i = 0; i < costs.Length; i++) recipe.AddIngredient(values[i], costs[i].Count);
                 recipe.Init();
-                Levels.Add(recipe, progression);
-                OutputTypes.Add(item.Id);
+                Levels.Add(recipe, new RegisteredRecipe(progression, costs));
                 CraftingManager.AddRecipe(recipe);
             }
             UnityEngine.Debug.Log("[" + Module + "] Registered " + Levels.Count + "/" + Catalog.Tracks.Length + " verified base-magazine recipes (world item definitions).");
@@ -94,7 +112,7 @@ namespace MarySkillBookExtraction
             __instance.ActionName = L("lblMaryBookExtract");
             if (!__instance.Enabled) return;
             var player = entry.xui?.playerUI?.entityPlayer;
-            var value = player?.Progression?.GetProgressionValue(track);
+            var value = player?.Progression?.GetProgressionValue(track.Track);
             if (value == null || value.Level < 1 || !entry.IsCurrentWorkstation) __instance.Enabled = false;
         }
 
@@ -127,7 +145,7 @@ namespace MarySkillBookExtraction
             return false;
         }
 
-        private static string Extract(XUiC_RecipeEntry entry, XUi xui, EntityPlayerLocal player, string track, out int before)
+        private static string Extract(XUiC_RecipeEntry entry, XUi xui, EntityPlayerLocal player, RegisteredRecipe track, out int before)
         {
             before = 0;
             var game = GameManager.Instance;
@@ -142,7 +160,7 @@ namespace MarySkillBookExtraction
             var holding = player.inventory.GetHoldingPrimary();
             if (xui.IsUsingItemActionEntryUse || (holding != null && holding.IsActionRunning(player.inventory.holdingItemData.actionData[0])))
                 return "maryBookBusy";
-            var value = player.Progression.GetProgressionValue(track);
+            var value = player.Progression.GetProgressionValue(track.Track);
             if (value == null || value.ProgressionClass?.IsCrafting != true || value.Level < 1) return "maryBookNeedLevel";
             before = value.Level;
             var bag = xui.PlayerInventory.GetBackpackItemStacks();
@@ -159,12 +177,11 @@ namespace MarySkillBookExtraction
                     !stack.itemValue.HasModSlots || !stack.itemValue.HasMods(), stack.CanStackWith(book), inBag);
             }
 
-            var paper = ItemClass.GetItem("resourcePaper").type;
-            var glue = ItemClass.GetItem("resourceGlue").type;
-            var decision = Plan.Prepare(current, bag.Length, paper, glue, book.itemValue.type, book.itemValue.ItemClass.MaxCount, before, out var proposed);
+            var decision = Plan.Prepare(current, bag.Length, track.Costs, book.itemValue.type, book.itemValue.ItemClass.MaxCount, before, out var proposed);
             if (decision == Plan.Result.Materials) return "maryBookNeedMaterials";
             if (decision == Plan.Result.Full) return "maryBookNeedSpace";
-            if (decision != Plan.Result.Ok) return "maryBookNeedLevel";
+            if (decision == Plan.Result.NoLevel) return "maryBookNeedLevel";
+            if (decision != Plan.Result.Ok) return "maryBookFailed";
 
             var nextBag = (ItemStack[])bag.Clone();
             var nextBelt = (ItemStack[])belt.Clone();

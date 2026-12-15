@@ -1,0 +1,23 @@
+HarvestingTools	resourcePaper:5:纸:紙:Paper	resourceRockSmall:12:小石子:小石子:Small Stone	resourceWood:8:木头:木頭:Wood
+RepairTools	resourcePaper:4:纸:紙:Paper	resourceOil:1:油:油:Oil	resourceDuctTape:1:胶带:膠帶:Duct Tape
+SalvageTools	resourcePaper:4:纸:紙:Paper	resourceScrapIron:12:废铁:廢鐵:Scrap Iron	resourceScrapBrass:5:废黄铜:廢黃銅:Scrap Brass
+Knuckles	resourcePaper:3:纸:紙:Paper	resourceLeather:3:皮革:皮革:Leather	resourceCloth:4:布片:布片:Cloth Fragment
+Blades	resourcePaper:4:纸:紙:Paper	resourceForgedIron:2:锻铁:鍛鐵:Forged Iron	resourceBone:3:骨头:骨頭:Bone
+Clubs	resourcePaper:3:纸:紙:Paper	resourceWood:14:木头:木頭:Wood	resourceNail:3:钉子:釘子:Nail
+Sledgehammers	resourcePaper:4:纸:紙:Paper	resourceCobblestones:10:鹅卵石:鵝卵石:Cobblestone Rocks	resourceMetalPipe:2:短铁管:短鐵管:Short Iron Pipe
+Spears	resourcePaper:3:纸:紙:Paper	resourceWood:10:木头:木頭:Wood	resourceYuccaFibers:5:植物纤维:植物纖維:Plant Fibers
+Bows	resourcePaper:4:纸:紙:Paper	resourceFeather:5:羽毛:羽毛:Feather	resourceYuccaFibers:6:植物纤维:植物纖維:Plant Fibers
+Handguns	resourcePaper:5:纸:紙:Paper	resourceScrapBrass:8:废黄铜:廢黃銅:Scrap Brass	resourceSpring:1:弹簧:彈簧:Spring
+Shotguns	resourcePaper:5:纸:紙:Paper	resourceScrapPolymers:6:废聚合物:廢聚合物:Scrap Polymers	resourceMetalPipe:1:短铁管:短鐵管:Short Iron Pipe
+Rifles	resourcePaper:6:纸:紙:Paper	resourceScopeLens:1:瞄准镜片:瞄準鏡片:Scope Lens	resourceCloth:2:布片:布片:Cloth Fragment
+MachineGuns	resourcePaper:6:纸:紙:Paper	resourceMechanicalParts:2:机械零件:機械零件:Mechanical Parts	resourceForgedIron:2:锻铁:鍛鐵:Forged Iron
+Explosives	resourcePaper:6:纸:紙:Paper	resourcePaint:8:油漆:油漆:Paint	resourceRockSmall:6:小石子:小石子:Small Stone
+Robotics	resourcePaper:6:纸:紙:Paper	resourceElectricParts:2:电子零件:電子零件:Electrical Parts	resourceMechanicalParts:1:机械零件:機械零件:Mechanical Parts	resourceScrapPolymers:4:废聚合物:廢聚合物:Scrap Polymers
+Armor	resourcePaper:5:纸:紙:Paper	resourceSewingKit:1:针线包:針線包:Sewing Kit	resourceLeather:4:皮革:皮革:Leather
+Medical	resourcePaper:4:纸:紙:Paper	medicalBandage:1:绷带:繃帶:Bandage	resourceCropAloeLeaf:2:芦荟叶:蘆薈葉:Aloe Leaf
+Food	resourcePaper:3:纸:紙:Paper	foodCornMeal:2:玉米粉:玉米粉:Corn Meal	resourceAnimalFat:1:动物脂肪:動物脂肪:Animal Fat
+Seeds	resourcePaper:3:纸:紙:Paper	resourceClayLump:6:黏土:黏土:Clay Soil	foodCropCorn:1:玉米:玉米:Ear of Corn
+Electrician	resourcePaper:5:纸:紙:Paper	resourceElectricParts:3:电子零件:電子零件:Electrical Parts	resourceDuctTape:1:胶带:膠帶:Duct Tape
+Traps	resourcePaper:5:纸:紙:Paper	resourceElectricParts:1:电子零件:電子零件:Electrical Parts	resourceSpring:2:弹簧:彈簧:Spring	resourceNail:4:钉子:釘子:Nail
+Workstations	resourcePaper:6:纸:紙:Paper	resourceForgedIron:2:锻铁:鍛鐵:Forged Iron	resourceNail:4:钉子:釘子:Nail	resourceGlue:1:胶水:膠水:Glue
+Vehicles	resourcePaper:6:纸:紙:Paper	resourceMechanicalParts:2:机械零件:機械零件:Mechanical Parts	resourceOil:1:油:油:Oil	resourceScrapPolymers:5:废聚合物:廢聚合物:Scrap Polymers

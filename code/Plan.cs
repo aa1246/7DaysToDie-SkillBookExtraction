@@ -3,7 +3,12 @@ namespace MarySkillBookExtraction
 {
     internal static class Plan
     {
-        internal const int Paper = 10, Glue = 2;
+        internal readonly struct Cost
+        {
+            internal readonly int Type, Count;
+            internal Cost(int type, int count) { Type = type; Count = count; }
+        }
+
         internal struct Cell
         {
             internal int Type, Count, Capacity;
@@ -12,16 +17,31 @@ namespace MarySkillBookExtraction
             { Type = type; Count = count; Capacity = capacity; CanDebit = debit; CanStack = stack; CanInsert = insert; }
         }
 
-        internal enum Result { Ok, NoLevel, Materials, Full }
-        internal static Result Prepare(Cell[] current, int backpackCount, int paper, int glue, int book, int outputCapacity, int level, out Cell[] proposed)
+        internal enum Result { Ok, NoLevel, Materials, Full, Invalid }
+
+        internal static bool ValidCosts(Cost[] costs, int book)
+        {
+            if (book <= 0 || costs == null || costs.Length < 2 || costs.Length > 4) return false;
+            for (int i = 0; i < costs.Length; i++)
+            {
+                if (costs[i].Type <= 0 || costs[i].Type == book || costs[i].Count < 1) return false;
+                for (int j = 0; j < i; j++) if (costs[j].Type == costs[i].Type) return false;
+            }
+            return true;
+        }
+
+        internal static Result Prepare(Cell[] current, int backpackCount, Cost[] costs, int book, int outputCapacity, int level, out Cell[] proposed)
         {
             proposed = null;
+            if (current == null || backpackCount < 0 || backpackCount > current.Length || outputCapacity < 1 || !ValidCosts(costs, book))
+                return Result.Invalid;
             if (level < 1) return Result.NoLevel;
             var next = (Cell[])current.Clone();
-            if (!Spend(next, paper, Paper) || !Spend(next, glue, Glue)) return Result.Materials;
+            foreach (var cost in costs)
+                if (!Spend(next, cost.Type, cost.Count)) return Result.Materials;
             for (var i = 0; i < backpackCount; i++)
             {
-                if (next[i].Type == book && next[i].CanStack && next[i].Count < next[i].Capacity)
+                if (next[i].Type == book && next[i].CanStack && next[i].Count > 0 && next[i].Count < next[i].Capacity)
                 {
                     next[i].Count++;
                     proposed = next;
@@ -42,7 +62,7 @@ namespace MarySkillBookExtraction
         {
             for (var i = 0; i < slots.Length && amount > 0; i++)
             {
-                if (!slots[i].CanDebit || slots[i].Type != type) continue;
+                if (!slots[i].CanDebit || slots[i].Type != type || slots[i].Count <= 0) continue;
                 var debit = Math.Min(slots[i].Count, amount);
                 slots[i].Count -= debit;
                 amount -= debit;
