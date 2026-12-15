@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MaryModule schema="1" id="MarySkillBookExtraction" label="技能书提取" scope="client" bridge="MarySkillBookExtraction.MaryBridge">
+  <Field id="BooksPerExtraction" label="每次提取本数（固定）" type="number" default="1" min="1" max="1"/>
+</MaryModule>

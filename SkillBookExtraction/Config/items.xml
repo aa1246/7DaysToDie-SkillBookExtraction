@@ -1,0 +1,350 @@
+<?xml version='1.0' encoding='utf-8'?>
+<configs>
+  <append xpath="/items">
+    <item name="maryExtractedHarvestingToolsBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedHarvestingToolsBookDesc" />
+      <property name="CustomIcon" value="bookToolsDigest" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingHarvestingTools" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHarvestingTools" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedRepairToolsBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedRepairToolsBookDesc" />
+      <property name="CustomIcon" value="bookHandyLand" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingRepairTools" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingRepairTools" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedSalvageToolsBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedSalvageToolsBookDesc" />
+      <property name="CustomIcon" value="bookScrapping4Fun" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingSalvageTools" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingSalvageTools" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedKnucklesBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedKnucklesBookDesc" />
+      <property name="CustomIcon" value="bookFuriousFists" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingKnuckles" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingKnuckles" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedBladesBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedBladesBookDesc" />
+      <property name="CustomIcon" value="bookKnifeGuy" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingBlades" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingBlades" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedClubsBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedClubsBookDesc" />
+      <property name="CustomIcon" value="bookBigHitters" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingClubs" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingClubs" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedSledgehammersBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedSledgehammersBookDesc" />
+      <property name="CustomIcon" value="bookGetHammered" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingSledgehammers" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingSledgehammers" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedSpearsBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedSpearsBookDesc" />
+      <property name="CustomIcon" value="bookSharpSticks" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingSpears" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingSpears" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedBowsBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedBowsBookDesc" />
+      <property name="CustomIcon" value="bookBowHunters" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingBows" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingBows" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedHandgunsBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedHandgunsBookDesc" />
+      <property name="CustomIcon" value="bookHandgunMagazine" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingHandguns" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHandguns" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedShotgunsBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedShotgunsBookDesc" />
+      <property name="CustomIcon" value="bookShotgunWeekly" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingShotguns" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingShotguns" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedRiflesBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedRiflesBookDesc" />
+      <property name="CustomIcon" value="bookRifleWorld" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingRifles" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingRifles" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedMachineGunsBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedMachineGunsBookDesc" />
+      <property name="CustomIcon" value="bookTacticalWarfare" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingMachineGuns" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingMachineGuns" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedExplosivesBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedExplosivesBookDesc" />
+      <property name="CustomIcon" value="bookExplosiveMagazine" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingExplosives" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingExplosives" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedRoboticsBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedRoboticsBookDesc" />
+      <property name="CustomIcon" value="bookTechPlanet" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingRobotics" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingRobotics" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedArmorBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedArmorBookDesc" />
+      <property name="CustomIcon" value="bookArmoredUp" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingArmor" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingArmor" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedMedicalBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedMedicalBookDesc" />
+      <property name="CustomIcon" value="bookMedicalJournal" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingMedical" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingMedical" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedFoodBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedFoodBookDesc" />
+      <property name="CustomIcon" value="bookHomeCookingWeekly" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingFood" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingFood" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedSeedsBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedSeedsBookDesc" />
+      <property name="CustomIcon" value="bookSouthernFarming" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingSeeds" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingSeeds" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedElectricianBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedElectricianBookDesc" />
+      <property name="CustomIcon" value="bookWiring101" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingElectrician" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingElectrician" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedTrapsBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedTrapsBookDesc" />
+      <property name="CustomIcon" value="bookElectricalTraps" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingTraps" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingTraps" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedWorkstationsBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedWorkstationsBookDesc" />
+      <property name="CustomIcon" value="bookForgeAhead" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingWorkstations" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingWorkstations" level="1" />
+      </effect_group>
+    </item>
+    <item name="maryExtractedVehiclesBook">
+      <property name="Extends" value="schematicMaster" />
+      <property name="DescriptionKey" value="maryExtractedVehiclesBookDesc" />
+      <property name="CustomIcon" value="bookVehicleAdventures" />
+      <property name="Stacknumber" value="20" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Books,BooksOnly,TCReading" />
+      <property name="SoundPickup" value="magazine_grab" />
+      <property name="SoundPlace" value="magazine_place" />
+      <property name="Unlocks" value="craftingVehicles" />
+      <property name="CreativeMode" value="None" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingVehicles" level="1" />
+      </effect_group>
+    </item>
+  </append>
+</configs>

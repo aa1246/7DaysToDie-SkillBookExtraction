@@ -1,0 +1,4 @@
+dist/
+*.zip
+TestPlan.dll
+TestPlan.runtimeconfig.json

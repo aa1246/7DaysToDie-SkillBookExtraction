@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xml>
+  <Name value="MarySkillBookExtraction"/>
+  <DisplayName value="玛丽系列 · 技能书提取"/>
+  <Description value="把已读的基础制作杂志进度提取为可转交的技能书。"/>
+  <Author value="aa1246"/>
+  <Version value="0.1.0"/>
+  <Website value="https://github.com/aa1246/7DaysToDie-SkillBookExtraction"/>
+</xml>
