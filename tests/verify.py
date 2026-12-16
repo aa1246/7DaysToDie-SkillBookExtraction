@@ -23,7 +23,15 @@ code=(root/'code/Extraction.cs').read_text(encoding='utf-8')
 assert 'nameof(Localization.Get), nameof(AliasItemTitle)' in code
 assert 'nameof(Localization.Exists), nameof(AliasItemTitle)' in code
 assert 'nameof(ItemClass.GetLocalizedItemName), nameof(ReadItemTitle)' in code
-assert 'L("lblContextActionCraft")' in code
+assert 'IsTrackable = true' in code and 'IsTrackable = false' not in code
+assert 'nameof(ItemActionEntryCraft.OnDisabledActivate)' not in code
+assert 'ActionName =' not in code
+assert '"ttMissingCraftingResources"' in code
+assert '"calcMaxCraftable", nameof(CapCount), true' in code
+assert 'xui.Recipes.ResetToPreviousTracked(player)' in code
+ui_refresh = code[code.index('private static void CapCount'):code.index('private static string L(')]
+assert all(op not in ui_refresh for op in ['Capture(', 'GetBackpackItemStacks(', 'GetToolbeltItemStacks(', 'Plan.Prepare('])
+assert 'ItemActionEntryCraft.StateTypes.Other' in ui_refresh
 assert 'counter.Count' in code and 'counter.recipe, entry.Recipe' in code
 assert 'value.Level = before - quantity;' in code
 assert 'entry.IsCurrentWorkstation' in code and 'craftingArea = Area' in code

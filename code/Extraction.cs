@@ -33,9 +33,8 @@ namespace MarySkillBookExtraction
                 Patch(harmony, typeof(ItemClass), nameof(ItemClass.GetLocalizedItemName), nameof(ReadItemTitle), true);
                 Patch(harmony, typeof(XUiM_Recipes), nameof(XUiM_Recipes.GetRecipeCraftOutputCount), nameof(KeepOutputOne));
                 Patch(harmony, typeof(ItemActionEntryCraft), nameof(ItemActionEntryCraft.OnActivated), nameof(Activate));
-                Patch(harmony, typeof(ItemActionEntryCraft), nameof(ItemActionEntryCraft.OnDisabledActivate), nameof(Disabled));
                 Patch(harmony, typeof(ItemActionEntryCraft), nameof(ItemActionEntryCraft.RefreshEnabled), nameof(Refresh), true);
-                Patch(harmony, typeof(XUiC_RecipeCraftCount), "calcMaxCraftable", nameof(CapCount));
+                Patch(harmony, typeof(XUiC_RecipeCraftCount), "calcMaxCraftable", nameof(CapCount), true);
                 Patch(harmony, typeof(CraftingManager), nameof(CraftingManager.PostInit), nameof(RegisterRecipes));
                 ready = true;
             }
@@ -89,7 +88,7 @@ namespace MarySkillBookExtraction
                 }
                 var recipe = new Recipe { itemValueType = item.Id, count = 1, craftingArea = Area, craftingTier = -1,
                     craftingTime = 0f, craftExpGain = 0, unlockExpGain = 0, craftingToolType = 0,
-                    UseIngredientModifier = false, IsTrackable = false, tags = RecipeTags };
+                    UseIngredientModifier = false, IsTrackable = true, tags = RecipeTags };
                 for (int i = 0; i < costs.Length; i++) recipe.AddIngredient(values[i], costs[i].Count);
                 recipe.Init();
                 Levels.Add(recipe, new RegisteredRecipe(progression, costs));
@@ -125,26 +124,14 @@ namespace MarySkillBookExtraction
             return false;
         }
 
-        private static bool CapCount(XUiC_RecipeCraftCount __instance, ref int __result)
+        private static void CapCount(XUiC_RecipeCraftCount __instance, ref int __result)
         {
             var recipe = __instance.recipe;
-            if (recipe == null || !Levels.TryGetValue(recipe, out var tracked)) return true;
-            // A floor of one matches the stock counter's disabled material case, so outside
-            // the station or with no valid batch the player can still inspect per-book costs.
-            __result = 1;
-            var xui = __instance.xui;
-            var player = xui?.playerUI?.entityPlayer;
-            var inventory = xui?.PlayerInventory;
-            if (player == null || inventory == null || !AtPlacedWorkbench(xui, recipe)) return false;
-            var value = player.Progression?.GetProgressionValue(tracked.Track);
-            if (value == null || value.Level <= 0) return false;
-            var bag = inventory.GetBackpackItemStacks();
-            var belt = inventory.GetToolbeltItemStacks();
-            var book = new ItemStack(new ItemValue(recipe.itemValueType), 1);
-            var current = Capture(bag, belt, book);
-            __result = Math.Max(1, Plan.MaxCraftable(current, bag.Length, tracked.Costs,
-                book.itemValue.type, book.itemValue.ItemClass.MaxCount, value.Level));
-            return false;
+            if (recipe == null || !Levels.TryGetValue(recipe, out var tracked)) return;
+            // Keep vanilla material counting and the floor of one for previewing a missing ingredient.
+            // Capacity is validated only when actually making a batch.
+            var value = __instance.xui?.playerUI?.entityPlayer?.Progression?.GetProgressionValue(tracked.Track);
+            __result = Math.Max(1, Math.Min(__result, Math.Min(value?.Level ?? 0, Plan.MaximumSelection)));
         }
 
         private static XUiC_RecipeEntry Entry(ItemActionEntryCraft action) => action.ItemController as XUiC_RecipeEntry;
@@ -152,33 +139,17 @@ namespace MarySkillBookExtraction
         private static void Refresh(ItemActionEntryCraft __instance)
         {
             var entry = Entry(__instance);
-            if (entry?.Recipe == null || !Levels.TryGetValue(entry.Recipe, out var track)) return;
-            __instance.ActionName = L("lblContextActionCraft");
-            if (!__instance.Enabled) return;
-            var xui = entry.xui;
-            var player = xui?.playerUI?.entityPlayer;
-            var value = player?.Progression?.GetProgressionValue(track.Track);
+            if (entry?.Recipe == null || !Levels.TryGetValue(entry.Recipe, out var track) || !__instance.Enabled) return;
+            // Never replace the native denied state. Its disabled action shows the stock
+            // missing-resources/locked-recipe popup. Add a message only for our extra level cost.
+            var value = entry.xui?.playerUI?.entityPlayer?.Progression?.GetProgressionValue(track.Track);
             var count = __instance.craftCountControl;
-            if (value == null || count == null || count.recipe != entry.Recipe || count.Count < 1 ||
-                count.Count > value.Level || !entry.IsCurrentWorkstation || !AtPlacedWorkbench(xui, entry.Recipe))
-            {
-                __instance.Enabled = false;
-                return;
-            }
-            var inv = xui.PlayerInventory;
-            var bag = inv.GetBackpackItemStacks();
-            var belt = inv.GetToolbeltItemStacks();
-            var book = new ItemStack(new ItemValue(entry.Recipe.itemValueType), 1);
-            if (Plan.Prepare(Capture(bag, belt, book), bag.Length, track.Costs, book.itemValue.type,
-                book.itemValue.ItemClass.MaxCount, value.Level, count.Count, out _) != Plan.Result.Ok)
-                __instance.Enabled = false;
-        }
-
-        private static bool Disabled(ItemActionEntryCraft __instance)
-        {
-            var entry = Entry(__instance);
-            if (entry?.Recipe == null || !Levels.ContainsKey(entry.Recipe)) return true;
-            return Activate(__instance);
+            string reason = count == null || !ReferenceEquals(count.recipe, entry.Recipe) || count.Count < 1
+                ? "maryBookBadQuantity" : (count.Count > (value?.Level ?? 0) ? "maryBookNeedLevel" : null);
+            if (reason == null) return;
+            __instance.state = ItemActionEntryCraft.StateTypes.Other;
+            __instance.otherMessage = L(reason);
+            __instance.Enabled = false;
         }
 
         private static string L(string key) => Localization.Get(key);
@@ -271,7 +242,7 @@ namespace MarySkillBookExtraction
             var current = Capture(bag, belt, book);
             var decision = Plan.Prepare(current, bag.Length, track.Costs, book.itemValue.type,
                 book.itemValue.ItemClass.MaxCount, before, quantity, out var proposed);
-            if (decision == Plan.Result.Materials) return "maryBookNeedMaterials";
+            if (decision == Plan.Result.Materials) return "ttMissingCraftingResources";
             if (decision == Plan.Result.Full) return "maryBookNeedSpace";
             if (decision == Plan.Result.NoLevel) return "maryBookNeedLevel";
             if (decision != Plan.Result.Ok) return "maryBookFailed";
@@ -318,7 +289,15 @@ namespace MarySkillBookExtraction
 
             // Ask the native stock save system to serialize both changes on its next tick.
             game.TriggerSendOfLocalPlayerDataFile(0f);
-            try { entry.WindowGroup?.Controller?.SetAllChildrenDirty(); }
+            try
+            {
+                if (ReferenceEquals(xui.Recipes.TrackedRecipe, entry.Recipe))
+                {
+                    xui.Recipes.TrackedRecipe = null;
+                    xui.Recipes.ResetToPreviousTracked(player);
+                }
+                entry.WindowGroup?.Controller?.SetAllChildrenDirty();
+            }
             catch (Exception e) { UnityEngine.Debug.LogWarning("[" + Module + "] committed; UI refresh failed: " + e); }
             return "maryBookComplete";
         }
