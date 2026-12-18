@@ -4,7 +4,7 @@ module=r/'SkillBookExtraction'
 out=r.parent/'dist'
 out.mkdir(exist_ok=True)
 for mode in ['client','server']:
-  with zipfile.ZipFile(out/f'SkillBookExtraction-v0.1.3-{mode}-PC-V3.5.0.zip','w',zipfile.ZIP_DEFLATED) as z:
+  with zipfile.ZipFile(out/f'SkillBookExtraction-v0.1.4-{mode}-PC-V3.5.0.zip','w',zipfile.ZIP_DEFLATED) as z:
     for file in sorted(module.rglob('*')):
       if not file.is_file(): continue
       if mode=='server' and file.name in ('MaryModule.xml','SkillBookExtraction.dll'): continue

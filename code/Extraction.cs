@@ -8,7 +8,6 @@ namespace MarySkillBookExtraction
     {
         private const string Module = "MarySkillBookExtraction";
         private const string Area = "workbench";
-        private static readonly FastTags<TagGroup.Global> RecipeTags = FastTags<TagGroup.Global>.Parse("isworkbench");
         private sealed class RegisteredRecipe
         {
             internal readonly string Track;
@@ -88,7 +87,8 @@ namespace MarySkillBookExtraction
                 }
                 var recipe = new Recipe { itemValueType = item.Id, count = 1, craftingArea = Area, craftingTier = -1,
                     craftingTime = 0f, craftExpGain = 0, unlockExpGain = 0, craftingToolType = 0,
-                    UseIngredientModifier = false, IsTrackable = true, tags = RecipeTags };
+                    UseIngredientModifier = false, IsTrackable = true,
+                    tags = FastTags<TagGroup.Global>.Parse("isworkbench,learnable," + id) };
                 for (int i = 0; i < costs.Length; i++) recipe.AddIngredient(values[i], costs[i].Count);
                 recipe.Init();
                 Levels.Add(recipe, new RegisteredRecipe(progression, costs));

@@ -11,6 +11,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingHarvestingTools" />
+      <property name="UnlockedBy" value="craftingHarvestingTools" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHarvestingTools" level="1" />
@@ -26,6 +27,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingRepairTools" />
+      <property name="UnlockedBy" value="craftingRepairTools" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingRepairTools" level="1" />
@@ -41,6 +43,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingSalvageTools" />
+      <property name="UnlockedBy" value="craftingSalvageTools" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingSalvageTools" level="1" />
@@ -56,6 +59,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingKnuckles" />
+      <property name="UnlockedBy" value="craftingKnuckles" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingKnuckles" level="1" />
@@ -71,6 +75,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingBlades" />
+      <property name="UnlockedBy" value="craftingBlades" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingBlades" level="1" />
@@ -86,6 +91,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingClubs" />
+      <property name="UnlockedBy" value="craftingClubs" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingClubs" level="1" />
@@ -101,6 +107,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingSledgehammers" />
+      <property name="UnlockedBy" value="craftingSledgehammers" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingSledgehammers" level="1" />
@@ -116,6 +123,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingSpears" />
+      <property name="UnlockedBy" value="craftingSpears" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingSpears" level="1" />
@@ -131,6 +139,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingBows" />
+      <property name="UnlockedBy" value="craftingBows" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingBows" level="1" />
@@ -146,6 +155,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingHandguns" />
+      <property name="UnlockedBy" value="craftingHandguns" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingHandguns" level="1" />
@@ -161,6 +171,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingShotguns" />
+      <property name="UnlockedBy" value="craftingShotguns" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingShotguns" level="1" />
@@ -176,6 +187,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingRifles" />
+      <property name="UnlockedBy" value="craftingRifles" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingRifles" level="1" />
@@ -191,6 +203,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingMachineGuns" />
+      <property name="UnlockedBy" value="craftingMachineGuns" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingMachineGuns" level="1" />
@@ -206,6 +219,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingExplosives" />
+      <property name="UnlockedBy" value="craftingExplosives" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingExplosives" level="1" />
@@ -221,6 +235,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingRobotics" />
+      <property name="UnlockedBy" value="craftingRobotics" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingRobotics" level="1" />
@@ -236,6 +251,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingArmor" />
+      <property name="UnlockedBy" value="craftingArmor" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingArmor" level="1" />
@@ -251,6 +267,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingMedical" />
+      <property name="UnlockedBy" value="craftingMedical" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingMedical" level="1" />
@@ -266,6 +283,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingFood" />
+      <property name="UnlockedBy" value="craftingFood" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingFood" level="1" />
@@ -281,6 +299,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingSeeds" />
+      <property name="UnlockedBy" value="craftingSeeds" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingSeeds" level="1" />
@@ -296,6 +315,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingElectrician" />
+      <property name="UnlockedBy" value="craftingElectrician" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingElectrician" level="1" />
@@ -311,6 +331,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingTraps" />
+      <property name="UnlockedBy" value="craftingTraps" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingTraps" level="1" />
@@ -326,6 +347,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingWorkstations" />
+      <property name="UnlockedBy" value="craftingWorkstations" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingWorkstations" level="1" />
@@ -341,6 +363,7 @@
       <property name="SoundPickup" value="magazine_grab" />
       <property name="SoundPlace" value="magazine_place" />
       <property name="Unlocks" value="craftingVehicles" />
+      <property name="UnlockedBy" value="craftingVehicles" />
       <property name="CreativeMode" value="None" />
       <effect_group tiered="false">
         <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddProgressionLevel" progression_name="craftingVehicles" level="1" />

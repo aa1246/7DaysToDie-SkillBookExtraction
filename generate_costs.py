@@ -69,19 +69,20 @@ textfile = r / 'SkillBookExtraction' / 'Config' / 'Localization.csv'
 rows = [row for row in csv.DictReader(textfile.read_text(encoding='utf-8').splitlines())
         if row['Key'] not in {'maryExtracted'+track+'Book' for track in order} | {'lblMaryBookExtract'}]
 mapping = {row['Key']: row for row in rows}
-for track, entries in costs.items():
+traditional = {entry[0]: entry[3] for entry in spots}
+for track in order:
     row = mapping['maryExtracted'+track+'BookDesc']
-    row['english'] = 'Craft one at a workbench: ' + render(entries, 4, ' + ') + ' + 1 learned crafting level. Read to gain one level at the default magazine rate, without XP or bonus levels.'
-    row['schinese'] = '工作台每制作1本：' + render(entries, 2, '、') + '，并扣除同类已读等级1级。默认杂志倍率下，阅读只增加1级，不获得经验或额外等级。'
-    row['tchinese'] = '工作站每製作1本：' + render(entries, 3, '、') + '，並扣除同類已讀等級1級。預設雜誌倍率下，閱讀只增加1級，不獲得經驗或額外等級。'
+    row['english'] = 'Write down what you know and pass it on. Crafting one at the workbench costs 1 learned level. Reading it grants 1 level in the same crafting skill and no XP.'
+    row['schinese'] = f'把{name[track]}的经验写下来，留给下一位幸存者。每在工作台制作一本，你会失去 1 级相关制作进度；读完一本可获得 1 级，不增加经验值。'
+    row['tchinese'] = f'把{traditional[track]}的經驗寫下來，留給下一位倖存者。每在工作台製作一本，你會失去 1 級相關製作進度；讀完一本可獲得 1 級，不增加經驗值。'
 row = mapping['maryBookNeedMaterials']
-row['english'] = 'Not enough crafting materials. See this recipe for the exact costs.'
-row['schinese'] = '制作材料不足，具体用量见当前配方。'
-row['tchinese'] = '製作材料不足，具體用量見目前配方。'
+row['english'] = 'Not enough materials. Check the ingredients list.'
+row['schinese'] = '材料不够，看看配料栏还缺什么。'
+row['tchinese'] = '材料不夠，看看配料欄還缺什麼。'
 extra = {
-    'maryBookWorkbench': ('Use a placed vanilla workbench to craft this book.','请在已放置的原版工作台制作这本书。','請在已放置的原版工作站製作這本書。'),
+    'maryBookWorkbench': ('Open a workbench to craft this book.','到工作台才能制作这本书。','到工作台才能製作這本書。'),
     'maryBookOffline': ('Skill book crafting is not enabled in this world.','当前世界未启用技能书制作。','目前世界未啟用技能書製作。'),
-    'maryBookFailed': ('Could not craft these books. See the game log.','未能完成技能书制作，请查看游戏日志。','未能完成技能書製作，請查看遊戲日誌。'),
+    'maryBookFailed': ('Could not craft the books. Try again.','这次没能完成制作，请重试。','這次沒能完成製作，請重試。'),
     'maryBookComplete': ('Crafted {0} book(s). Learned level {1} → {2}.','已制作 {0} 本，已读等级 {1} → {2}。','已製作 {0} 本，已讀等級 {1} → {2}。'),
     'maryBookNeedLevel': ('Not enough learned levels in this crafting skill for the selected quantity.','这项制作技能的已读等级不足以制作选定数量。','這項製作技能的已讀等級不足以製作選定數量。'),
     'maryBookNeedSpace': ('Not enough backpack space for the full selected quantity.','背包空间不足，无法放入选定数量的技能书。','背包空間不足，無法放入選定數量的技能書。'),
@@ -102,7 +103,22 @@ writer.writerows(rows)
 doc = '# 技能书制作：配方表\n\n所有配方均使用工作台。以下为制作 1 本的材料，每本还需消耗同类已读等级 1 级。\n\n| 基础制作技能 | 材料 |\n| --- | --- |\n'
 for track in order:
     doc += f'| {name[track]} | {render(costs[track], 2, "、")} |\n'
-outputs = {r/'code'/'Catalog.cs': csharp, textfile: buf.getvalue(), r/'RECIPES.md': doc}
+config = textfile.parent
+progression = '<?xml version="1.0" encoding="utf-8"?>\n<configs>\n'
+for track in order:
+    item = f'maryExtracted{track}Book'
+    progression += f"""  <append xpath="/progression/crafting_skills/crafting_skill[@name='crafting{track}']">
+    <display_entry icon="{item}" name_key="{vanilla[track]}" has_quality="false" unlock_level="1">
+      <unlock_entry item="{item}" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="{item}"/>
+    </effect_group>
+  </append>
+"""
+progression += '</configs>\n'
+outputs = {r/'code'/'Catalog.cs': csharp, textfile: buf.getvalue(), r/'RECIPES.md': doc,
+           config/'progression.xml': progression}
 for path, content in outputs.items():
     if '--check' in sys.argv:
         if not path.is_file() or path.read_text(encoding='utf-8') != content:

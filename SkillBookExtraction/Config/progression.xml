@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<configs>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingHarvestingTools']">
+    <display_entry icon="maryExtractedHarvestingToolsBook" name_key="harvestingToolsSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedHarvestingToolsBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedHarvestingToolsBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingRepairTools']">
+    <display_entry icon="maryExtractedRepairToolsBook" name_key="repairToolsSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedRepairToolsBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedRepairToolsBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingSalvageTools']">
+    <display_entry icon="maryExtractedSalvageToolsBook" name_key="salvageToolsSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedSalvageToolsBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedSalvageToolsBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingKnuckles']">
+    <display_entry icon="maryExtractedKnucklesBook" name_key="knucklesSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedKnucklesBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedKnucklesBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingBlades']">
+    <display_entry icon="maryExtractedBladesBook" name_key="bladesSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedBladesBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedBladesBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingClubs']">
+    <display_entry icon="maryExtractedClubsBook" name_key="clubsSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedClubsBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedClubsBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingSledgehammers']">
+    <display_entry icon="maryExtractedSledgehammersBook" name_key="sledgehammersSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedSledgehammersBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedSledgehammersBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingSpears']">
+    <display_entry icon="maryExtractedSpearsBook" name_key="spearsSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedSpearsBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedSpearsBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingBows']">
+    <display_entry icon="maryExtractedBowsBook" name_key="bowsSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedBowsBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedBowsBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingHandguns']">
+    <display_entry icon="maryExtractedHandgunsBook" name_key="handgunsSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedHandgunsBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedHandgunsBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingShotguns']">
+    <display_entry icon="maryExtractedShotgunsBook" name_key="shotgunsSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedShotgunsBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedShotgunsBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingRifles']">
+    <display_entry icon="maryExtractedRiflesBook" name_key="riflesSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedRiflesBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedRiflesBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingMachineGuns']">
+    <display_entry icon="maryExtractedMachineGunsBook" name_key="machineGunsSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedMachineGunsBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedMachineGunsBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingExplosives']">
+    <display_entry icon="maryExtractedExplosivesBook" name_key="explosivesSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedExplosivesBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedExplosivesBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingRobotics']">
+    <display_entry icon="maryExtractedRoboticsBook" name_key="roboticsSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedRoboticsBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedRoboticsBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingArmor']">
+    <display_entry icon="maryExtractedArmorBook" name_key="armorSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedArmorBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedArmorBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingMedical']">
+    <display_entry icon="maryExtractedMedicalBook" name_key="medicalSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedMedicalBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedMedicalBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingFood']">
+    <display_entry icon="maryExtractedFoodBook" name_key="foodSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedFoodBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedFoodBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingSeeds']">
+    <display_entry icon="maryExtractedSeedsBook" name_key="seedSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedSeedsBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedSeedsBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingElectrician']">
+    <display_entry icon="maryExtractedElectricianBook" name_key="electricianSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedElectricianBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedElectricianBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingTraps']">
+    <display_entry icon="maryExtractedTrapsBook" name_key="trapsSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedTrapsBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedTrapsBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingWorkstations']">
+    <display_entry icon="maryExtractedWorkstationsBook" name_key="workstationSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedWorkstationsBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedWorkstationsBook"/>
+    </effect_group>
+  </append>
+  <append xpath="/progression/crafting_skills/crafting_skill[@name='craftingVehicles']">
+    <display_entry icon="maryExtractedVehiclesBook" name_key="vehiclesSkillMagazine" has_quality="false" unlock_level="1">
+      <unlock_entry item="maryExtractedVehiclesBook" unlock_tier="1"/>
+    </display_entry>
+    <effect_group>
+      <passive_effect name="RecipeTagUnlocked" operation="base_set" level="1,100" value="1" tags="maryExtractedVehiclesBook"/>
+    </effect_group>
+  </append>
+</configs>
