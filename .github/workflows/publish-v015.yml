@@ -1,0 +1,57 @@
+name: SkillBookExtraction 0.1.5 · full backpack regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/publish-v015.yml', 'tools/release_015.py']
+permissions:
+  contents: write
+concurrency: skillbook-v015
+jobs:
+  publish:
+    if: github.repository == 'aa1246/7DaysToDie-SkillBookExtraction' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '8.0.413'
+      - name: Compile and run the inventory planner and validate both installation archives
+        if: hashFiles('tools/release_015.py') != ''
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/build"
+          mkdir -p "$d/tool" "$d/home" "$d/checks"
+          ln -s "$(dirname "$(readlink -f "$(command -v dotnet)")")" "$d/sdk"
+          python3 tools/release_015.py
+          cp code/{Plan,Catalog,Names}.cs tests/PlanTests.cs "$d/checks/"
+          echo '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework></PropertyGroup></Project>' > "$d/checks/Checks.csproj"
+          dotnet run --project "$d/checks/Checks.csproj" -c Release
+          curl -fLsS --retry 3 --max-time 100 https://github.com/SteamRE/DepotDownloader/releases/download/DepotDownloader_3.4.0/DepotDownloader-linux-x64.zip -o "$d/cli.zip"
+          echo "a999dec66b4850fc961bd50366696d23c2d0fad7b18790e6a5647b2f19097a53  $d/cli.zip" | sha256sum -c
+          unzip -q "$d/cli.zip" -d "$d/tool"
+          printf '%s\n' '7DaysToDieServer_Data/Managed/Assembly-CSharp.dll' '7DaysToDieServer_Data/Managed/UnityEngine.CoreModule.dll' 'Mods/0_TFP_Harmony/0Harmony.dll' 'Data/Config/progression.xml' > "$d/files"
+          HOME="$d/home" XDG_DATA_HOME="$d/home" "$d/tool/DepotDownloader" -app 294420 -depot 294421 -manifest 8207512558601358294 -branch v3.5.0 -os windows -dir "$d/game" -filelist "$d/files" -validate
+          g="$d/game/7DaysToDieServer_Data/Managed"
+          printf '%s  %s\n' e6a7ae967bc1138937fc3ea238bf04737597a8f361f08cba0503ada9b7b2864f "$g/Assembly-CSharp.dll" 68d360251a7aea19cba74626d5e9d55e801c51dda1f4b153b5ba4825c19c9e35 "$g/UnityEngine.CoreModule.dll" c349e1a3fd13fa5a9facc9805a5e160161b14489f46f6bdd38202b8e124f78df "$d/game/Mods/0_TFP_Harmony/0Harmony.dll" | sha256sum -c
+          GAME_BUILD_TOOLS="$d" bash build.sh
+          python3 package.py
+          python3 tests/verify.py "$d/game/Data/Config" dist/*.zip
+          (cd dist && sha256sum *.zip | tee SHA256SUMS)
+      - name: Release matching game client and dedicated server ZIPs
+        if: hashFiles('tools/release_015.py') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v0.1.5
+          if gh release view "$tag" >/dev/null 2>&1; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add code/Plan.cs code/Extraction.cs tests/PlanTests.cs SkillBookExtraction/ModInfo.xml SkillBookExtraction/Config/Localization.csv package.py CHANGELOG.md
+          git add -f SkillBookExtraction/SkillBookExtraction.dll
+          if ! git diff --cached --quiet; then git commit -m 'Fix full-backpack ingredient planning and separate post-commit warnings in v0.1.5'; git push origin HEAD:master; fi
+          gh release create "$tag" dist/*.zip dist/SHA256SUMS --target "$(git rev-parse HEAD)" --title '技能书制作 v0.1.5 · 满包制作修复' --notes 'Steam PC V3.5.0。背包满时可优先用完材料小堆给书腾位置。制作完成后的存档通知异常会单独提示，避免误导重试。保留 23 类杂志、配方与等级消耗。玩家用 client，专服本体用 server，同版安装。已通过离线测试与打包校验，未进游戏实测。' --latest
+          gh release download "$tag" --dir "$RUNNER_TEMP/check-assets"
+          (cd "$RUNNER_TEMP/check-assets" && sha256sum -c SHA256SUMS)
