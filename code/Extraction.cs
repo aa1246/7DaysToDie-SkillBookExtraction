@@ -165,8 +165,12 @@ namespace MarySkillBookExtraction
                 var counter = __instance.craftCountControl;
                 var quantity = counter != null && ReferenceEquals(counter.recipe, entry.Recipe) ? counter.Count : 0;
                 var result = Craft(entry, xui, player, track, quantity, out var oldLevel);
-                GameManager.ShowTooltip(player, result == "maryBookComplete" ?
-                    string.Format(L(result), quantity, oldLevel, oldLevel - quantity) : L(result));
+                try
+                {
+                    GameManager.ShowTooltip(player, result == "maryBookComplete" ?
+                        string.Format(L(result), quantity, oldLevel, oldLevel - quantity) : L(result));
+                }
+                catch (Exception e) { UnityEngine.Debug.LogWarning("[" + Module + "] Tooltip failed after result " + result + ": " + e); }
                 // Native quantity/material handlers are re-run after either success or rejection.
                 try
                 {
@@ -288,7 +292,13 @@ namespace MarySkillBookExtraction
             finally { committing = false; }
 
             // Ask the native stock save system to serialize both changes on its next tick.
-            game.TriggerSendOfLocalPlayerDataFile(0f);
+            var completion = "maryBookComplete";
+            try { game.TriggerSendOfLocalPlayerDataFile(0f); }
+            catch (Exception e)
+            {
+                completion = "maryBookSaveWarning";
+                UnityEngine.Debug.LogWarning("[" + Module + "] Committed. Native save notification failed: " + e);
+            }
             try
             {
                 if (ReferenceEquals(xui.Recipes.TrackedRecipe, entry.Recipe))
@@ -299,7 +309,7 @@ namespace MarySkillBookExtraction
                 entry.WindowGroup?.Controller?.SetAllChildrenDirty();
             }
             catch (Exception e) { UnityEngine.Debug.LogWarning("[" + Module + "] committed; UI refresh failed: " + e); }
-            return "maryBookComplete";
+            return completion;
         }
     }
 

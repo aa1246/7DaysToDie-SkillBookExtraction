@@ -41,7 +41,38 @@ namespace MarySkillBookExtraction
             var next = (Cell[])current.Clone();
             foreach (var cost in costs)
                 if (!Spend(next, cost.Type, (long)cost.Count * quantity)) return Result.Materials;
-            var remaining = quantity;
+            // Preserve the native debit order whenever the output already fits.
+            if (!InsertBooks(next, backpackCount, book, outputCapacity, quantity))
+            {
+                next = (Cell[])current.Clone();
+                foreach (var cost in costs)
+                    if (!SpendForSpace(next, backpackCount, cost.Type, (long)cost.Count * quantity)) return Result.Materials;
+                if (!InsertBooks(next, backpackCount, book, outputCapacity, quantity)) return Result.Full;
+            }
+            proposed = next;
+            return Result.Ok;
+        }
+
+        // For a single ingredient, spending the smallest eligible whole stacks first
+        // frees the most backpack slots. Different ingredients never share a cell.
+        private static bool SpendForSpace(Cell[] slots, int backpackCount, int type, long amount)
+        {
+            var usable = new List<int>();
+            for (int i = 0; i < backpackCount; ++i)
+                if (slots[i].Type == type && slots[i].CanDebit && slots[i].CanInsert && slots[i].Count > 0 && slots[i].Count <= amount)
+                    usable.Add(i);
+            usable.Sort((a, b) => slots[a].Count == slots[b].Count ? a.CompareTo(b) : slots[a].Count.CompareTo(slots[b].Count));
+            foreach (int i in usable)
+            {
+                if (slots[i].Count > amount) break;
+                amount -= slots[i].Count;
+                slots[i].Count = slots[i].Type = 0;
+            }
+            return Spend(slots, type, amount);
+        }
+
+        private static bool InsertBooks(Cell[] next, int backpackCount, int book, int outputCapacity, int remaining)
+        {
             for (var i = 0; i < backpackCount && remaining > 0; i++)
             {
                 if (next[i].Type != book || !next[i].CanStack || next[i].Count <= 0 || next[i].Count >= next[i].Capacity)
@@ -57,9 +88,7 @@ namespace MarySkillBookExtraction
                 next[i] = new Cell(book, add, outputCapacity, false, true, true);
                 remaining -= add;
             }
-            if (remaining != 0) return Result.Full;
-            proposed = next;
-            return Result.Ok;
+            return remaining == 0;
         }
 
         internal static int MaxCraftable(Cell[] current, int backpackCount, Cost[] costs, int book, int outputCapacity, int level)
@@ -78,7 +107,7 @@ namespace MarySkillBookExtraction
             // Therefore a binary search over backpack feasibility would be incorrect.
             var projected = (Cell[])current.Clone();
             // Space available after debiting the largest possible amount bounds every smaller amount.
-            foreach (var cost in costs) Spend(projected, cost.Type, (long)cost.Count * limit);
+            foreach (var cost in costs) SpendForSpace(projected, backpackCount, cost.Type, (long)cost.Count * limit);
             long totalSpace = 0;
             for (var i = 0; i < backpackCount; i++)
             {

@@ -65,6 +65,29 @@ public class PlanTests
         Check(Prepare(a,5,cheap,3,20,7,3,out b) == Result.Ok && b[3].Count == 5);
         Check(SnapshotMatches(new[]{1,2},new[]{1,2}) && !SnapshotMatches(new[]{1,2},new[]{1,3}));
         Check(!SnapshotMatches(new[]{1,2},new[]{1}) && !SnapshotMatches(new[]{1,2},null));
+        var medicine = new[] { new Cost(1,4), new Cost(2,1), new Cost(4,2) };
+        foreach (var smaller in new[] { 0, 1 })
+        {
+            var bag = new[] { C(1,10), C(1,10), C(2,2), C(4,3) };
+            bag[smaller] = C(1,4);
+            Check(Prepare(bag,4,medicine,3,20,1,1,out a) == Result.Ok);
+            Check(a[smaller].Type == 3 && a[smaller].Count == 1 && a[1-smaller].Count == 10);
+            Check(a[2].Count == 1 && a[3].Count == 1 && bag[smaller].Count == 4);
+            Check(MaxCraftable(bag,4,medicine,3,20,1) == 1);
+        }
+        var ordered = new[]{ C(1,10), C(1,4), C(2,2), C(4,3), C(0,0) };
+        Check(Prepare(ordered,5,medicine,3,20,1,1,out a) == Result.Ok && a[0].Count == 6 && a[1].Count == 4);
+        foreach (var protectedSlot in new[] { C(1,4,false), C(1,4,true,false,false) })
+        {
+            ordered[1] = protectedSlot;
+            Check(Prepare(ordered,4,medicine,3,20,1,1,out a) == Result.Full && a == null);
+            Check(MaxCraftable(ordered,4,medicine,3,20,1) == 0);
+        }
+        var beltPaper = new[] { C(1,10), C(2,3), C(4,3), C(1,4), C(0,0) };
+        Check(MaxCraftable(beltPaper,3,medicine,3,20,1) == 0);
+        var split = new[] { C(1,60), C(1,3), C(1,5), C(2,8), C(4,9) };
+        Check(Prepare(split,5,medicine,3,1,2,2,out a) == Result.Ok && a[0].Count == 60 && a[1].Type == 3 && a[2].Type == 3);
+        Check(MaxCraftable(split,5,medicine,3,1,4) == 2);
         foreach (var track in Catalog.Tracks)
         {
             var key = Names.OutputKey(track.Track);

@@ -29,6 +29,7 @@ maryBookWorkbench,Open a workbench to craft this book.,到工作台才能制作�
 maryBookOffline,Skill book crafting is not enabled in this world.,当前世界未启用技能书制作。,目前世界未啟用技能書製作。
 maryBookBusy,Finish using the current item first.,请先完成正在使用的动作。,請先完成正在使用的動作。
 maryBookComplete,Crafted {0} book(s). Learned level {1} → {2}.,已制作 {0} 本，已读等级 {1} → {2}。,已製作 {0} 本，已讀等級 {1} → {2}。
+maryBookSaveWarning,Books crafted. Save notification failed. Check inventory before crafting again.,技能书已制作，但未能通知存档。请先查看背包，避免重复制作。,技能書已製作，但未能通知存檔。請先查看背包，避免重複製作。
 maryBookFailed,Could not craft the books. Try again.,这次没能完成制作，请重试。,這次沒能完成製作，請重試。
 maryBookBadQuantity,Select a valid crafting quantity.,请选择有效的制作数量。,請選擇有效的製作數量。
 maryBookInventoryChanged,Inventory or learned level changed. Pick the quantity and try again.,背包或已读等级已变动，请确认数量后重试。,背包或已讀等級已變動，請確認數量後重試。
