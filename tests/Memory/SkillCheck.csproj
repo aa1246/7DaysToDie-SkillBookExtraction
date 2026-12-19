@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <StartupObject>Stress</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../code/*.cs" Link="code/%(Filename).cs" />
+    <Compile Include="../PlanTests.cs" Link="tests/PlanTests.cs" />
+    <RuntimeHostConfigurationOption Include="System.GC.HeapHardLimit" Value="67108864" />
+  </ItemGroup>
+</Project>
